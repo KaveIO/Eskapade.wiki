@@ -306,6 +306,5 @@ Follow the instructions above, and add a Run/Debug Configuration with:
     parameters --settings prediction_server.settings.dev
     working directory: /Users/gossie/fdr/analyticsengine/prediction_engine/
 
-For setting up the supporting services, see also: https://gitlab-nl.dna.kpmglab.com/decision-engine/analyticsengine/blob/master/docker/README.md#developing-the-decision-engine-with-docker
 
 
