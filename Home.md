@@ -2,18 +2,7 @@
 
 Eskapade is a self-learning software framework for typical machine learning problems. The trained algorithms predict real-time data, evaluate the trained models over time and retrain the algorithm.
 
-##Where to start?
-
-With examples:
-
-    Data Quality: DecisionEngineDQ
-    Machine Learning: DecisionEngineKaggleBNP (static)
-    Event streaming: DecisionEngineEventStreaming
-
-
-Documentation 
-
-Requirements
+##Requirements
 
 Currently you need a minimum installation with:
 
@@ -77,8 +66,9 @@ source /Users/gossie/root/bin/thisroot.sh
 %X% ROOT may have difficulties with Anaconda Python (e.g. in !KaveToolBox) - due to library issues. On OS X, for example, you might want to just use Homebrew's Python and compile ROOT from source (using cmake), we do not need all the Anaconda packages anyway. In any case, make sure that you re-compile pyroot and root-numpy by doing a pip install --no-cache-dir pyroot root-bumpy to use the correct root version in ROOTSYS.
 
 
-Tutorial Decision Engine
-Installation
+##Tutorial Decision Engine
+
+###Installation
 
 Follow the installation instruction on https://github.com/DataAnalyticsOrganization/analytics_engine/tree/master/decision_engine If you have the KaveToolBox, you don't need to install ROOT, root_numpy and root_pandas because you already have them. For this tutorial, you don't need to install pyspark.
 
@@ -109,12 +99,12 @@ The LoadData link loads json data from ~/decision_engine/data in memory. By defa
 In the BookingAndTraining Chain the boosted decision tree classifiers from TMVA and SciKit -learn are booked and trained using the in memory training dataset. In the validation chain, these trained algorithms are used to predict the training and test dataset.
 
 
-Adding ML algorithms
+###Adding ML algorithms
 
 See DecisionEngineAlgorithms.
 
 
-Plotting
+###Plotting
 
 In order to compare the performance of the algorithms we have to do some evaluation or plotting. Add the Plotter link (~decision_engine/links/Plotter.py) in the plotting chain in the macro Test.py.
 
@@ -157,7 +147,7 @@ Stop running at a specified chain:
 
 ~decision_engine$ DecisionEngine.py -e Name_Chain macros/ML_example_macro.py
 
-About the Chain/Link framework
+###About the Chain/Link framework
 
 As you have seen, the work method of the decision engine is to run chains of custom code chunks (links). Each chain should have a specific purpose, for example pre-processing incoming data, booking and/or training predictive algorithms, validating these predictive algorithms, evaluating the algorithms. By using this work method, links can be easily reused in future projects.
 
@@ -173,12 +163,12 @@ What to do next?
     Use the decision engine
 
 
-Tutorial Prediction Engine (SECTION TO BE REVIEWED)
+##Tutorial Prediction Engine 
 
 Description of the Decision Engine !API.
 
 
-Tutorial jupyter notebook
+###Tutorial jupyter notebook
 
 This section demonstrates how the decision engine can be run and debugged interactively from within a jupyter notebook. Do not forget to set up the DE environment before starting the notebook:
 
@@ -189,7 +179,7 @@ $ cd some-working-dir
 $ jupyter notebook
 
 
-Executing the decision engine
+###Executing the decision engine
 
 To run the decision engine (train/predict/...) adapt the macro and global flags below. 
 
@@ -224,7 +214,7 @@ logger.setLevel(settings['logLevel'])
 deexec.runDecisionEngine(settings)
 
 
-Debugging
+###Debugging
 
 To inspect the state of the decision engine elements (data & machine learning stores) after the various chains see the example below. NOTE: inspecting intermediate states requires the decision engine to be run with the option storeResultsEachChain (command line: "-w") on!
 
@@ -256,7 +246,7 @@ co = ConfigObject.importFromFile(os.environ['DECISIONENGINE']+'/results/BNPBatch
 co.Print()
 
 
-Tutorial !PyCharm
+###Tutorial !PyCharm
 
 !PyCharm is a very handy IDE for debugging Python source code. It can be up to run the Decision Engine stand-alone (i.e. like from the command line) and with API:
 
@@ -318,13 +308,4 @@ Follow the instructions above, and add a Run/Debug Configuration with:
 
 For setting up the supporting services, see also: https://gitlab-nl.dna.kpmglab.com/decision-engine/analyticsengine/blob/master/docker/README.md#developing-the-decision-engine-with-docker
 
-
-Unit tests
-
-Set the same configuration as above for 'Stand-alone'. Do not forget to include the $DECISIONENGINE/tests directory in the PYTHONPATH as described in the !GitLab Testing section.
-
-
-Tutorial unit/integration tests (TODO)
-
-Description of how to write & use unit and integration tests.
 
