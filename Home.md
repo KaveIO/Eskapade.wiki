@@ -1,13 +1,8 @@
-Welcome to the Eskapade wiki!
+#Welcome to the Eskapade wiki!
 
 Eskapade is a self-learning software framework for typical machine learning problems. The trained algorithms predict real-time data, evaluate the trained models over time and retrain the algorithm.
 
-
-%TOC%
-
-
-
-Where to start?
+##Where to start?
 
 With examples:
 
@@ -16,14 +11,7 @@ With examples:
     Event streaming: DecisionEngineEventStreaming
 
 
-Documentation (SECTION TO BE REVIEWED)
-
-See for documentation:
-
-    Analytics Engine: https://github.com/DataAnalyticsOrganization/analytics_engine
-    decision engine: https://github.com/DataAnalyticsOrganization/analytics_engine/tree/master/decision_engine/documentation
-    prediction engine: https://github.com/DataAnalyticsOrganization/analytics_engine/tree/master/prediction_engine/documentation
-
+Documentation 
 
 Requirements
 
